@@ -1,12 +1,12 @@
-# yzvstcomponent
+# yzvstcomponents
 
-i use these component in my every vst project
+i use these components in my every vst project
 
 it depends on my project [yzaudiolib](https://github.com/Yz0012/yzaudiolib)
 
 of course, you can also use in your project
 
-## how i use these component?
+## how i use these components?
 
 my vst project has a CMakeLists
 
