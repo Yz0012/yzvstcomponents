@@ -40,14 +40,14 @@ namespace yzaudiolib::vstgui::waveform
 	class ISetWaveformColorLineWidth
 	{
 	public:
-		virtual int setColor(VSTGUI::CColor color);
-		virtual int setLineWidth(double lineWidth);
+		virtual int setColor(VSTGUI::CColor color) = 0;
+		virtual int setLineWidth(double lineWidth) = 0;
 	};
 
 	class IGetWaveformColorLineWidth
 	{
 	public:
-		virtual VSTGUI::CColor getColor() const noexcept;
-		virtual double getLineWidth() const noexcept;
+		virtual VSTGUI::CColor getColor() const noexcept = 0;
+		virtual double getLineWidth() const noexcept = 0;
 	};
 }
