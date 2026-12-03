@@ -12,6 +12,7 @@ namespace yzaudiolib::vstgui::waveform
 {
 	class IDrawWaveform;
 	class ISetWaveformStatus;
+	class IGetWaveformColorLineWidth;
 }
 
 namespace VSTGUI
@@ -20,9 +21,10 @@ namespace VSTGUI
 	{
 		using IDrawWaveform = yzaudiolib::vstgui::waveform::IDrawWaveform;
 		using ISetWaveformStatus = yzaudiolib::vstgui::waveform::ISetWaveformStatus;
+		using IGetWaveformColorLineWidth = yzaudiolib::vstgui::waveform::IGetWaveformColorLineWidth;
 	public:
 
-		explicit WaveformView(const CRect& size, IDrawWaveform& draw, ISetWaveformStatus& status);
+		explicit WaveformView(const CRect& size, IDrawWaveform& draw, ISetWaveformStatus& status, IGetWaveformColorLineWidth& colorAndWidth);
 		~WaveformView();
 
 		void draw(CDrawContext* context) override;
@@ -32,6 +34,7 @@ namespace VSTGUI
 	private:
 		IDrawWaveform& iDrawWaveform;
 		ISetWaveformStatus& iSetWaveformStatus;
+		IGetWaveformColorLineWidth& iGetWaveformColorLineWidth;
 	};
 
 } // namespace VSTGUI

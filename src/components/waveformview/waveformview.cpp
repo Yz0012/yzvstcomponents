@@ -10,10 +10,11 @@
 
 namespace VSTGUI
 {
-	WaveformView::WaveformView(const CRect& size, IDrawWaveform& draw, ISetWaveformStatus& status)
+	WaveformView::WaveformView(const CRect& size, IDrawWaveform& draw, ISetWaveformStatus& status, IGetWaveformColorLineWidth& colorAndWidth)
 		: CView(size)
 		, iDrawWaveform(draw)
 		, iSetWaveformStatus(status)
+		, iGetWaveformColorLineWidth(colorAndWidth)
 	{
 		iSetWaveformStatus.setAliveStatus(true);
 	}
@@ -35,8 +36,8 @@ namespace VSTGUI
 				strokePath->addLine(iDrawWaveform.drawPoint().at(i).x, iDrawWaveform.drawPoint().at(i).y);
 			}
 
-			context->setFrameColor(CColor(238, 130, 238, 255));
-			context->setLineWidth(2.0);
+			context->setFrameColor(iGetWaveformColorLineWidth.getColor());
+			context->setLineWidth(iGetWaveformColorLineWidth.getLineWidth());
 			context->drawGraphicsPath(strokePath, CDrawContext::kPathStroked);
 			strokePath->forget();
 		}

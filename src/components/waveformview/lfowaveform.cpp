@@ -6,7 +6,6 @@
 
 #include "components/waveformview/lfowaveform.h"
 #include "components/waveformview/waveformdatablock.h"
-#include "vstgui4/vstgui/vstgui.h"
 
 #include <cmath>
 
@@ -100,5 +99,30 @@ namespace yzaudiolib::vstgui::waveform
 			}
 		}
 		return 0;
+	}
+
+	int LfoWaveform::setColor(VSTGUI::CColor color)
+	{
+		color_ = color;
+		return 0;
+	}
+
+	int LfoWaveform::setLineWidth(double lineWidth)
+	{
+
+		if (lineWidth <= 0) return 1;
+
+		lineWidth_ = lineWidth;
+		return 0;
+	}
+
+	VSTGUI::CColor LfoWaveform::getColor() const noexcept
+	{
+		return color_;
+	}
+
+	double LfoWaveform::getLineWidth() const noexcept
+	{
+		return lineWidth_;
 	}
 }

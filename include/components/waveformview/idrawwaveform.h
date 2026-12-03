@@ -6,6 +6,11 @@
 
 #include <vector>
 
+namespace VSTGUI
+{
+	struct CColor;
+}
+
 namespace yzaudiolib::vstgui::waveform
 {
 	struct Point
@@ -32,4 +37,17 @@ namespace yzaudiolib::vstgui::waveform
 		virtual int setSample(const WaveformDataBlock& dataBlock) = 0;
 	};
 
+	class ISetWaveformColorLineWidth
+	{
+	public:
+		virtual int setColor(VSTGUI::CColor color);
+		virtual int setLineWidth(double lineWidth);
+	};
+
+	class IGetWaveformColorLineWidth
+	{
+	public:
+		virtual VSTGUI::CColor getColor() const noexcept;
+		virtual double getLineWidth() const noexcept;
+	};
 }

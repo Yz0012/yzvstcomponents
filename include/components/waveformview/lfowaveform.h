@@ -6,12 +6,15 @@
 
 #include <vector>
 #include <atomic>
+#include <stdint.h>
 
 #include "idrawwaveform.h"
 
+#include "vstgui4/vstgui/vstgui.h"
+
 namespace yzaudiolib::vstgui::waveform {
 	struct WaveformDataBlock;
-	class LfoWaveform : public IDrawWaveform, public ISetDrawWaveform
+	class LfoWaveform : public IDrawWaveform, public ISetDrawWaveform, public ISetWaveformColorLineWidth, public IGetWaveformColorLineWidth
 	{
 	public:
 		LfoWaveform(float originX, float originY, float width, float height, int numSamples);
@@ -23,6 +26,13 @@ namespace yzaudiolib::vstgui::waveform {
 		const std::vector<Point>& drawPoint() const noexcept override;
 
 		int setSample(const WaveformDataBlock& dataBlock) override;
+
+		int setColor(VSTGUI::CColor color) override;
+		int setLineWidth(double lineWidth) override;
+
+		VSTGUI::CColor getColor() const noexcept override;
+		double getLineWidth() const noexcept override;
+
 	private:
 		float drawOriginX_ = 0.0;
 		float drawOriginY_ = 0.0;
@@ -43,5 +53,8 @@ namespace yzaudiolib::vstgui::waveform {
 		size_t readIndex_ = 0;
 		std::vector<Point> drawPoint_;
 		std::vector<Point> overflowPoint_;
+
+		VSTGUI::CColor color_ = VSTGUI::CColor{ static_cast<uint8_t>(114), static_cast<uint8_t>(514), static_cast<uint8_t>(191), static_cast<uint8_t>(255) };
+		double lineWidth_ = 1.0;
 	};
 }
