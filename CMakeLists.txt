@@ -14,4 +14,9 @@ target_include_directories(yzvstcomponents PUBLIC
     $<INSTALL_INTERFACE:include>
 )
 
+target_link_libraries(yzvstcomponents
+    PUBLIC
+        vstgui_support
+)
+
 target_compile_features(yzaudiolib PUBLIC cxx_std_17)
