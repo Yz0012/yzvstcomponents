@@ -2,10 +2,10 @@ cmake_minimum_required(VERSION 3.14)
 project(yzvstcomponents LANGUAGES CXX)
 
 add_library(yzvstcomponents STATIC
-	components/waveformview/lfowaveform.cpp
-	components/waveformview/waveformcontainer.cpp
-	components/waveformview/waveformdetector.cpp
-	components/waveformview/waveformview.cpp
+	src/components/waveformview/lfowaveform.cpp
+	src/components/waveformview/waveformcontainer.cpp
+	src/components/waveformview/waveformdetector.cpp
+	src/components/waveformview/waveformview.cpp
 )
 add_library(yzvstcomponents::yzvstcomponents ALIAS yzvstcomponents)
 
