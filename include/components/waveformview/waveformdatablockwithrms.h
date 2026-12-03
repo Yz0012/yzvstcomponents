@@ -15,7 +15,7 @@ namespace yzaudiolib::vstgui::waveform
 		double projectTime;
 		double periodTime;
 		double phase;
-		float samples[0];
 		float rms;
+		float samples[0];
 	};
 }

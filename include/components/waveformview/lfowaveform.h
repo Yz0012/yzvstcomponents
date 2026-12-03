@@ -5,14 +5,14 @@
 #pragma once
 
 #include <vector>
-#include <atomic>
 #include <stdint.h>
 
 #include "idrawwaveform.h"
 
 #include "vstgui4/vstgui/vstgui.h"
 
-namespace yzaudiolib::vstgui::waveform {
+namespace yzaudiolib::vstgui::waveform
+{
 	struct WaveformDataBlock;
 	class LfoWaveform : public IDrawWaveform, public ISetDrawWaveform, public ISetWaveformColorLineWidth, public IGetWaveformColorLineWidth
 	{
