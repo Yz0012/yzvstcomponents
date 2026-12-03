@@ -1,0 +1,47 @@
+//------------------------------------------------------------------------
+// Copyright(c) 2026 Y_z00.
+//------------------------------------------------------------------------
+
+#pragma once
+
+#include <vector>
+#include <atomic>
+
+#include "idrawwaveform.h"
+
+namespace yzaudiolib::vstgui::waveform {
+	struct WaveformDataBlock;
+	class LfoWaveform : public IDrawWaveform, public ISetDrawWaveform
+	{
+	public:
+		LfoWaveform(float originX, float originY, float width, float height, int numSamples);
+
+		float originPointX() const noexcept override;
+		float originPointY() const noexcept override;
+		float drawWidth() const noexcept override;
+		float drawHeight() const noexcept override;
+		const std::vector<Point>& drawPoint() const noexcept override;
+
+		int setSample(const WaveformDataBlock& dataBlock) override;
+	private:
+		float drawOriginX_ = 0.0;
+		float drawOriginY_ = 0.0;
+		float originX_ = 0.0;
+		float originY_ = 0.0;
+		float drawWidth_ = 0.0;
+		float drawHeight_ = 0.0;
+		float width_ = 0.0;
+		float height_ = 0.0;
+		double sampleRate_ = 0.0;
+		uint16_t sampleSize_ = 0;
+		uint16_t numChannels_ = 0;
+		uint32_t numSamples_ = 0;
+		double tempo_ = 0.0;
+		double projectTime_ = 0.0;
+		double periodTime_ = 0.0;
+		double phase_ = 0.0;
+		size_t readIndex_ = 0;
+		std::vector<Point> drawPoint_;
+		std::vector<Point> overflowPoint_;
+	};
+}

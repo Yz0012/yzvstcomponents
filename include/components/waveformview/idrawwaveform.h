@@ -1,0 +1,35 @@
+//------------------------------------------------------------------------
+// Copyright(c) 2026 Y_z00.
+//------------------------------------------------------------------------
+
+#pragma once
+
+#include <vector>
+
+namespace yzaudiolib::vstgui::waveform
+{
+	struct Point
+	{
+		float x;
+		float y;
+	};
+
+	struct WaveformDataBlock;
+
+	class IDrawWaveform
+	{
+	public:
+		virtual float originPointX() const noexcept = 0;
+		virtual float originPointY() const noexcept = 0;
+		virtual float drawWidth() const noexcept = 0;
+		virtual float drawHeight() const noexcept = 0;
+		virtual const std::vector<Point>& drawPoint() const noexcept = 0;
+	};
+
+	class ISetDrawWaveform
+	{
+	public:
+		virtual int setSample(const WaveformDataBlock& dataBlock) = 0;
+	};
+
+}
