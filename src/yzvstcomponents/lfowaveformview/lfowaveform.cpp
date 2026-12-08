@@ -5,18 +5,20 @@
 #pragma once
 
 #include "yzvstcomponents/lfowaveformview/lfowaveform.h"
-#include "yzvstcomponents/lfowaveformview/waveformdatablock.h"
+#include "yzvstcomponents/lfowaveformview/waveformdatablock/waveformdatablock.h"
+#include "yzvstcomponents/lfowaveformview/waveformdatablock/igetwaveformdata.h"
 
 #include <cmath>
 
 namespace yzaudiolib::vstgui::lfowaveform
 {
-	LfoWaveform::LfoWaveform(float originX, float originY, float width, float height, int numSamples)
+	LfoWaveform::LfoWaveform(float originX, float originY, float width, float height, int numSamples,const IGetWaveformData& data)
 		:originX_(originX)
 		, originY_(originY)
 		, width_(width)
 		, height_(height)
 		, numSamples_(numSamples)
+		, iGetWaveformData_(data)
 	{
 		drawOriginY_ = originY_;
 		drawOriginX_ = originX_;
@@ -48,16 +50,16 @@ namespace yzaudiolib::vstgui::lfowaveform
 		return drawPoint_;
 	}
 
-	int LfoWaveform::setSample(const WaveformDataBlock& dataBlock)
+	int LfoWaveform::fetchSample()
 	{
 		// set all params
-		sampleRate_ = dataBlock.sampleRate;
-		sampleSize_ = dataBlock.sampleSize;
-		numChannels_ = dataBlock.numChannels;
-		numSamples_ = dataBlock.numSamples;
-		tempo_ = dataBlock.tempo;
-		periodTime_ = dataBlock.periodTime;
-		phase_ = dataBlock.phase;
+		sampleRate_ = iGetWaveformData_.getSampleRate();
+		sampleSize_ = iGetWaveformData_.getSampleSize();
+		numChannels_ = iGetWaveformData_.getNumChannels();
+		numSamples_ = iGetWaveformData_.getNumSamples();
+		tempo_ = iGetWaveformData_.getTempo();
+		periodTime_ = iGetWaveformData_.getPeriodTime();
+		phase_ = iGetWaveformData_.getPhase();
 
 		//double hostOriginX = std::fmod(projectTime_, phase_) * (width_ / phase_) + originX_;
 		//if (projectTime_ != dataBlock.projectTime)
@@ -70,7 +72,8 @@ namespace yzaudiolib::vstgui::lfowaveform
 		//	if (drawOriginX_ >= originX_ + width_) drawOriginX_ = originX_;
 		//}
 
-		projectTime_ = dataBlock.projectTime;
+		projectTime_ = iGetWaveformData_.getProjectTime();
+		const float* samples = iGetWaveformData_.getSamples();
 
 		if (numSamples_ <= 0) return 1;
 		drawPoint_.clear();
@@ -91,11 +94,11 @@ namespace yzaudiolib::vstgui::lfowaveform
 			float drawX = drawOriginX_ + i * scaleX;
 			if (drawX < width_ + originX_)
 			{
-				write.push_back(Point{ drawX, ((dataBlock.samples[i] + 1.0f) * 0.5f) * height_ * 0.5f + 0.25f * height_ + drawOriginY_ });
+				write.push_back(Point{ drawX, ((samples[i] + 1.0f) * 0.5f) * height_ * 0.5f + 0.25f * height_ + drawOriginY_ });
 			}
 			else
 			{
-				overflowPoint_.push_back(Point{ drawX - width_, ((dataBlock.samples[i] + 1.0f) * 0.5f) * height_ * 0.5f + 0.25f * height_ + drawOriginY_ });
+				overflowPoint_.push_back(Point{ drawX - width_, ((samples[i] + 1.0f) * 0.5f) * height_ * 0.5f + 0.25f * height_ + drawOriginY_ });
 			}
 		}
 
@@ -114,18 +117,13 @@ namespace yzaudiolib::vstgui::lfowaveform
 		return 0;
 	}
 
-	int LfoWaveform::setColor(VSTGUI::CColor color)
+	int LfoWaveform::fetchColor()
 	{
-		color_ = color;
 		return 0;
 	}
 
-	int LfoWaveform::setLineWidth(double lineWidth)
+	int LfoWaveform::fetchLineWidth()
 	{
-
-		if (lineWidth <= 0) return 1;
-
-		lineWidth_ = lineWidth;
 		return 0;
 	}
 

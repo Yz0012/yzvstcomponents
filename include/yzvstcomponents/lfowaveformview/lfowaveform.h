@@ -14,10 +14,11 @@
 namespace yzaudiolib::vstgui::lfowaveform
 {
 	struct WaveformDataBlock;
-	class LfoWaveform : public IDrawWaveform, public ISetDrawWaveform, public ISetWaveformColorLineWidth, public IGetWaveformColorLineWidth
+	class IGetWaveformData;
+	class LfoWaveform : public IDrawWaveform, public IFetchSample, public IFetchColorLineWidth, public IGetWaveformColorLineWidth
 	{
 	public:
-		LfoWaveform(float originX, float originY, float width, float height, int numSamples);
+		LfoWaveform(float originX, float originY, float width, float height, int numSamples,const IGetWaveformData& data);
 
 		float originPointX() const noexcept override;
 		float originPointY() const noexcept override;
@@ -25,10 +26,10 @@ namespace yzaudiolib::vstgui::lfowaveform
 		float drawHeight() const noexcept override;
 		const std::vector<Point>& drawPoint() const noexcept override;
 
-		int setSample(const WaveformDataBlock& dataBlock) override;
+		int fetchSample() override;
 
-		int setColor(VSTGUI::CColor color) override;
-		int setLineWidth(double lineWidth) override;
+		int fetchColor() override;
+		int fetchLineWidth() override;
 
 		VSTGUI::CColor getColor() const noexcept override;
 		double getLineWidth() const noexcept override;
@@ -53,6 +54,8 @@ namespace yzaudiolib::vstgui::lfowaveform
 		size_t readIndex_ = 0;
 		std::vector<Point> drawPoint_;
 		std::vector<Point> overflowPoint_;
+
+		const IGetWaveformData& iGetWaveformData_;
 
 		VSTGUI::CColor color_ = VSTGUI::CColor{ static_cast<uint8_t>(114), static_cast<uint8_t>(514), static_cast<uint8_t>(191), static_cast<uint8_t>(255) };
 		double lineWidth_ = 1.0;

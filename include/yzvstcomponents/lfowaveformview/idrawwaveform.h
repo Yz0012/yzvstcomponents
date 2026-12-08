@@ -19,8 +19,6 @@ namespace yzaudiolib::vstgui::lfowaveform
 		float y;
 	};
 
-	struct WaveformDataBlock;
-
 	class IDrawWaveform
 	{
 	public:
@@ -31,17 +29,17 @@ namespace yzaudiolib::vstgui::lfowaveform
 		virtual const std::vector<Point>& drawPoint() const noexcept = 0;
 	};
 
-	class ISetDrawWaveform
+	class IFetchSample
 	{
 	public:
-		virtual int setSample(const WaveformDataBlock& dataBlock) = 0;
+		virtual int fetchSample() = 0;
 	};
 
-	class ISetWaveformColorLineWidth
+	class IFetchColorLineWidth
 	{
 	public:
-		virtual int setColor(VSTGUI::CColor color) = 0;
-		virtual int setLineWidth(double lineWidth) = 0;
+		virtual int fetchColor() = 0;
+		virtual int fetchLineWidth() = 0;
 	};
 
 	class IGetWaveformColorLineWidth

@@ -3,6 +3,9 @@
 //------------------------------------------------------------------------
 
 #pragma once
+
+#include <stdint.h>
+
 namespace yzaudiolib::vstgui::lfowaveform 
 {
 	struct WaveformDataBlock

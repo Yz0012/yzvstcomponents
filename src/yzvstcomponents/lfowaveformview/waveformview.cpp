@@ -29,7 +29,7 @@ namespace VSTGUI
 		CGraphicsPath* strokePath = context->createGraphicsPath();
 		if (strokePath && !iDrawWaveform.drawPoint().empty())
 		{
-			auto numPoints = iDrawWaveform.drawPoint().size() - 1;
+			auto numPoints = iDrawWaveform.drawPoint().size();
 			strokePath->beginSubpath(iDrawWaveform.drawPoint().at(0).x, iDrawWaveform.drawPoint().at(0).y);
 			for (size_t i = 1; i < numPoints; ++i)
 			{
