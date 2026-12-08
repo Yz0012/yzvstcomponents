@@ -5,9 +5,9 @@
 #pragma once
 
 #include "vstgui4/vstgui/vstgui.h"
-#include "waveformdatablock.h"
 
-namespace yzaudiolib::vstgui::waveform {
+namespace yzaudiolib::vstgui::lfowaveform
+{
 	class IDrawWaveform;
 	class ISetWaveformStatus;
 	class IGetWaveformColorLineWidth;
@@ -19,9 +19,9 @@ namespace VSTGUI
 
 	class WaveformContainer : public CViewContainer
 	{
-		using IDrawWaveform = yzaudiolib::vstgui::waveform::IDrawWaveform;
-		using ISetWaveformStatus = yzaudiolib::vstgui::waveform::ISetWaveformStatus;
-		using IGetWaveformColorLineWidth = yzaudiolib::vstgui::waveform::IGetWaveformColorLineWidth;
+		using IDrawWaveform = yzaudiolib::vstgui::lfowaveform::IDrawWaveform;
+		using ISetWaveformStatus = yzaudiolib::vstgui::lfowaveform::ISetWaveformStatus;
+		using IGetWaveformColorLineWidth = yzaudiolib::vstgui::lfowaveform::IGetWaveformColorLineWidth;
 	public:
 
 		explicit WaveformContainer(const CRect& size);

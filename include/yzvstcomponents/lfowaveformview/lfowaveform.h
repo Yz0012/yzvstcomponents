@@ -11,7 +11,7 @@
 
 #include "vstgui4/vstgui/vstgui.h"
 
-namespace yzaudiolib::vstgui::waveform
+namespace yzaudiolib::vstgui::lfowaveform
 {
 	struct WaveformDataBlock;
 	class LfoWaveform : public IDrawWaveform, public ISetDrawWaveform, public ISetWaveformColorLineWidth, public IGetWaveformColorLineWidth

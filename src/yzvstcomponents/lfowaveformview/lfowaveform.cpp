@@ -4,12 +4,12 @@
 
 #pragma once
 
-#include "components/waveformview/lfowaveform.h"
-#include "components/waveformview/waveformdatablock.h"
+#include "yzvstcomponents/lfowaveformview/lfowaveform.h"
+#include "yzvstcomponents/lfowaveformview/waveformdatablock.h"
 
 #include <cmath>
 
-namespace yzaudiolib::vstgui::waveform
+namespace yzaudiolib::vstgui::lfowaveform
 {
 	LfoWaveform::LfoWaveform(float originX, float originY, float width, float height, int numSamples)
 		:originX_(originX)
@@ -19,6 +19,7 @@ namespace yzaudiolib::vstgui::waveform
 		, numSamples_(numSamples)
 	{
 		drawOriginY_ = originY_;
+		drawOriginX_ = originX_;
 		drawHeight_ = height_;
 	}
 
@@ -57,17 +58,29 @@ namespace yzaudiolib::vstgui::waveform
 		tempo_ = dataBlock.tempo;
 		periodTime_ = dataBlock.periodTime;
 		phase_ = dataBlock.phase;
+
+		//double hostOriginX = std::fmod(projectTime_, phase_) * (width_ / phase_) + originX_;
+		//if (projectTime_ != dataBlock.projectTime)
+		//{
+		//	drawOriginX_ = hostOriginX;
+		//}
+		//else
+		//{
+		//	drawOriginX_ += drawWidth_;
+		//	if (drawOriginX_ >= originX_ + width_) drawOriginX_ = originX_;
+		//}
+
 		projectTime_ = dataBlock.projectTime;
 
 		if (numSamples_ <= 0) return 1;
 		drawPoint_.clear();
 		size_t sampleNum = numSamples_;
 
-		// calculate the width that needs to be draw
-		drawWidth_ = periodTime_ / (60.0 * phase_) * width_ * tempo_;
-
 		double hostOriginX = std::fmod(projectTime_, phase_) * (width_ / phase_) + originX_;
 		drawOriginX_ = hostOriginX;
+
+		// calculate the width that needs to be draw
+		drawWidth_ = periodTime_ / (60.0 * phase_) * width_ * tempo_;
 
 		std::vector<Point>& write = drawPoint_;
 

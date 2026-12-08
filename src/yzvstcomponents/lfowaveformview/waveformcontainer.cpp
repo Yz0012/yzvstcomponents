@@ -4,9 +4,9 @@
 
 #pragma once
 
-#include "components/waveformview/waveformcontainer.h"
-#include "components/waveformview/waveformView.h"
-#include "components/waveformview/iwaveformdetector.h"
+#include "yzvstcomponents/lfowaveformview/waveformcontainer.h"
+#include "yzvstcomponents/lfowaveformview/waveformView.h"
+#include "yzvstcomponents/lfowaveformview/iwaveformdetector.h"
 
 namespace VSTGUI
 {

@@ -2,9 +2,9 @@
 // Copyright(c) 2026 Y_z00.
 //------------------------------------------------------------------------
 
-#include "components/waveformview/waveformview.h"
-#include "components/waveformview/idrawwaveform.h"
-#include "components/waveformview/iwaveformdetector.h"
+#include "yzvstcomponents/lfowaveformview/waveformview.h"
+#include "yzvstcomponents/lfowaveformview/idrawwaveform.h"
+#include "yzvstcomponents/lfowaveformview/iwaveformdetector.h"
 
 #include <cmath>
 

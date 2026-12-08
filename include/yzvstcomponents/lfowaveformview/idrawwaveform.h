@@ -11,7 +11,7 @@ namespace VSTGUI
 	struct CColor;
 }
 
-namespace yzaudiolib::vstgui::waveform
+namespace yzaudiolib::vstgui::lfowaveform
 {
 	struct Point
 	{

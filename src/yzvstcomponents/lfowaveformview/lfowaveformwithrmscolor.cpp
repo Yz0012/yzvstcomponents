@@ -4,12 +4,12 @@
 
 #pragma once
 
-#include "components/waveformview/LfoWaveformWithRmsColor.h"
-#include "components/waveformview/waveformdatablock.h"
+#include "yzvstcomponents/lfowaveformview/LfoWaveformWithRmsColor.h"
+#include "yzvstcomponents/lfowaveformview/waveformdatablockwithrms.h"
 
 #include <cmath>
 
-namespace yzaudiolib::vstgui::waveform
+namespace yzaudiolib::vstgui::lfowaveform
 {
 	LfoWaveformWithRmsColor::LfoWaveformWithRmsColor(float originX, float originY, float width, float height, int numSamples)
 		:originX_(originX)
@@ -19,6 +19,7 @@ namespace yzaudiolib::vstgui::waveform
 		, numSamples_(numSamples)
 	{
 		drawOriginY_ = originY_;
+		drawOriginX_ = originX_;
 		drawHeight_ = height_;
 	}
 
@@ -57,17 +58,30 @@ namespace yzaudiolib::vstgui::waveform
 		tempo_ = dataBlock.tempo;
 		periodTime_ = dataBlock.periodTime;
 		phase_ = dataBlock.phase;
+		rms_ = dataBlock.rms;
+
+		//double hostOriginX = std::fmod(projectTime_, phase_) * (width_ / phase_) + originX_;
+		//if (projectTime_ != dataBlock.projectTime)
+		//{
+		//	drawOriginX_ = hostOriginX;
+		//}
+		//else
+		//{
+		//	drawOriginX_ += drawWidth_;
+		//	if (drawOriginX_ >= originX_ + width_) drawOriginX_ = originX_;
+		//}
+
 		projectTime_ = dataBlock.projectTime;
 
 		if (numSamples_ <= 0) return 1;
 		drawPoint_.clear();
 		size_t sampleNum = numSamples_;
 
-		// calculate the width that needs to be draw
-		drawWidth_ = periodTime_ / (60.0 * phase_) * width_ * tempo_;
-
 		double hostOriginX = std::fmod(projectTime_, phase_) * (width_ / phase_) + originX_;
 		drawOriginX_ = hostOriginX;
+
+		// calculate the width that needs to be draw
+		drawWidth_ = periodTime_ / (60.0 * phase_) * width_ * tempo_;
 
 		std::vector<Point>& write = drawPoint_;
 
@@ -98,6 +112,8 @@ namespace yzaudiolib::vstgui::waveform
 				drawWidth_ += overflowPointWidth;
 			}
 		}
+
+		rmsMappedToColor();
 		return 0;
 	}
 
@@ -124,5 +140,14 @@ namespace yzaudiolib::vstgui::waveform
 	double LfoWaveformWithRmsColor::getLineWidth() const noexcept
 	{
 		return lineWidth_;
+	}
+
+	int LfoWaveformWithRmsColor::rmsMappedToColor()
+	{
+		uint8_t min = 55;
+		uint8_t max = 255;
+		uint8_t tRms = std::clamp(static_cast<uint8_t>(rms_ * 255), min, max);
+		setColor(VSTGUI::CColor{ 127, 255, 0, tRms });
+		return 1;
 	}
 }

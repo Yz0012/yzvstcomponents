@@ -4,9 +4,9 @@
 
 #pragma once
 
-#include "components/waveformview/iwaveformdetector.h"
+#include "yzvstcomponents/lfowaveformview/iwaveformdetector.h"
 
-namespace yzaudiolib::vstgui::waveform
+namespace yzaudiolib::vstgui::lfowaveform
 {
 	int WaveformDetector::setAliveStatus(bool status)
 	{

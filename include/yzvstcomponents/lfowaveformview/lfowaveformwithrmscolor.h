@@ -8,7 +8,7 @@
 
 #include "vstgui4/vstgui/vstgui.h"
 
-namespace yzaudiolib::vstgui::waveform
+namespace yzaudiolib::vstgui::lfowaveform
 {
 	struct WaveformDataBlock;
 	class LfoWaveformWithRmsColor : public IDrawWaveform, public ISetDrawWaveform, public ISetWaveformColorLineWidth, public IGetWaveformColorLineWidth
@@ -30,6 +30,8 @@ namespace yzaudiolib::vstgui::waveform
 		VSTGUI::CColor getColor() const noexcept override;
 		double getLineWidth() const noexcept override;
 
+		virtual int rmsMappedToColor();
+
 	private:
 		float drawOriginX_ = 0.0;
 		float drawOriginY_ = 0.0;
@@ -50,6 +52,7 @@ namespace yzaudiolib::vstgui::waveform
 		size_t readIndex_ = 0;
 		std::vector<Point> drawPoint_;
 		std::vector<Point> overflowPoint_;
+		float rms_ = 0.0;
 
 		VSTGUI::CColor color_ = VSTGUI::CColor{ static_cast<uint8_t>(114), static_cast<uint8_t>(514), static_cast<uint8_t>(191), static_cast<uint8_t>(255) };
 		double lineWidth_ = 1.0;

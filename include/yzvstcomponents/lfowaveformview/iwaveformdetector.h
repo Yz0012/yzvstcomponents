@@ -4,7 +4,7 @@
 
 #pragma once
 
-namespace yzaudiolib::vstgui::waveform
+namespace yzaudiolib::vstgui::lfowaveform
 {
 	class ISetWaveformStatus
 	{
