@@ -6,7 +6,7 @@ add_library(yzvstcomponents STATIC
 	src/yzvstcomponents/lfowaveformview/waveformcontainer.cpp
 	src/yzvstcomponents/lfowaveformview/waveformdetector.cpp
 	src/yzvstcomponents/lfowaveformview/waveformview.cpp
-	src/yzvstcomponents/lfowaveformview/lfowaveformwithrmscolor.cpp
+	src/yzvstcomponents/lfowaveformview/lfowaveformwithcolor.cpp
 	src/yzvstcomponents/lfowaveformview/waveformdatablock/getwaveformdata.cpp
 )
 add_library(yzvstcomponents::yzvstcomponents ALIAS yzvstcomponents)
