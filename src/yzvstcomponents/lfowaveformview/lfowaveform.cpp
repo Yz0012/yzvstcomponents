@@ -52,9 +52,6 @@ namespace yzaudiolib::vstgui::lfowaveform
 	int LfoWaveform::fetchSample()
 	{
 		// set all params
-		sampleRate_ = iGetWaveformData_.getSampleRate();
-		sampleSize_ = iGetWaveformData_.getSampleSize();
-		numChannels_ = iGetWaveformData_.getNumChannels();
 		numSamples_ = iGetWaveformData_.getNumSamples();
 		tempo_ = iGetWaveformData_.getTempo();
 		periodTime_ = iGetWaveformData_.getPeriodTime();

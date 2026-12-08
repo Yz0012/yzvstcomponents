@@ -14,8 +14,7 @@ namespace yzaudiolib::vstgui::lfowaveform
 	{
 	public:
 		IFetchwaveformData(const IHaveWaveformDataBlock& data)
-			:youHaveDataBlock(data){ }
-
+			:youHaveDataBlock(data){}
 
 		virtual int fetchWaveformDataBlock() = 0;
 	protected:
@@ -26,9 +25,6 @@ namespace yzaudiolib::vstgui::lfowaveform
 	class IGetWaveformData
 	{
 	public:
-		virtual double getSampleRate() const noexcept = 0;
-		virtual uint16_t getSampleSize() const noexcept = 0;
-		virtual uint16_t getNumChannels() const noexcept = 0;
 		virtual uint32_t getNumSamples() const noexcept = 0;
 		virtual double getTempo() const noexcept = 0;
 		virtual double getProjectTime() const noexcept = 0;

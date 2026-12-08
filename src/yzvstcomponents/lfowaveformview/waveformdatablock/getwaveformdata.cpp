@@ -21,9 +21,6 @@ namespace yzaudiolib::vstgui::lfowaveform
 
 		if (dataBlock != nullptr)
 		{
-			sampleRate_ = dataBlock->sampleRate;
-			sampleSize_ = dataBlock->sampleSize;
-			numChannels_ = dataBlock->numChannels;
 			numSamples_ = dataBlock->numSamples;
 			tempo_ = dataBlock->tempo;
 			projectTime_ = dataBlock->projectTime;
@@ -33,21 +30,6 @@ namespace yzaudiolib::vstgui::lfowaveform
 		}
 
 		return 0;
-	}
-
-	double GetWaveformData::getSampleRate() const noexcept
-	{
-		return sampleRate_;
-	}
-
-	uint16_t GetWaveformData::getSampleSize() const noexcept
-	{
-		return sampleSize_;
-	}
-
-	uint16_t GetWaveformData::getNumChannels() const noexcept
-	{
-		return numChannels_;
 	}
 
 	uint32_t GetWaveformData::getNumSamples() const noexcept

@@ -17,9 +17,6 @@ namespace yzaudiolib::vstgui::lfowaveform
 		int fetchWaveformDataBlock() override;
 
 		// IGetWaveformData
-		double getSampleRate() const noexcept override;
-		uint16_t getSampleSize() const noexcept override;
-		uint16_t getNumChannels() const noexcept override;
 		uint32_t getNumSamples() const noexcept override;
 		double getTempo() const noexcept override;
 		double getProjectTime() const noexcept override;
