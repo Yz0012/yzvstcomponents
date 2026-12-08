@@ -5,7 +5,6 @@
 #pragma once
 
 #include "yzvstcomponents/lfowaveformview/lfowaveform.h"
-#include "yzvstcomponents/lfowaveformview/waveformdatablock/waveformdatablock.h"
 #include "yzvstcomponents/lfowaveformview/waveformdatablock/igetwaveformdata.h"
 
 #include <cmath>
