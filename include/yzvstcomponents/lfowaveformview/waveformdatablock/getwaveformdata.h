@@ -8,7 +8,7 @@
 
 namespace yzaudiolib::vstgui::lfowaveform
 {
-	class GetWaveformData : public IFetchwaveformData, public IGetWaveformData
+	class GetWaveformData : public IFetchWaveformData, public IGetWaveformData
 	{
 	public:
 		GetWaveformData(const IHaveWaveformDataBlock& data);

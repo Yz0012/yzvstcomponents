@@ -10,7 +10,7 @@
 
 namespace VSTGUI
 {
-	WaveformView::WaveformView(const CRect& size, IDrawWaveform& draw, ISetWaveformStatus& status, IGetWaveformColorLineWidth& colorAndWidth)
+	WaveformView::WaveformView(const CRect& size, const IDrawWaveform& draw, ISetWaveformStatus& status, const IGetWaveformColorLineWidth& colorAndWidth)
 		: CView(size)
 		, iDrawWaveform(draw)
 		, iSetWaveformStatus(status)

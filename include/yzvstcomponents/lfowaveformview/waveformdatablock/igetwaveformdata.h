@@ -10,10 +10,10 @@ namespace yzaudiolib::vstgui::lfowaveform
 {
 	struct WaveformDataBlock;
 	class IHaveWaveformDataBlock;
-	class IFetchwaveformData
+	class IFetchWaveformData
 	{
 	public:
-		IFetchwaveformData(const IHaveWaveformDataBlock& data)
+		IFetchWaveformData(const IHaveWaveformDataBlock& data)
 			:youHaveDataBlock(data){}
 
 		virtual int fetchWaveformDataBlock() = 0;
