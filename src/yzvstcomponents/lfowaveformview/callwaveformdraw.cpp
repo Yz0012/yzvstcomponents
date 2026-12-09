@@ -13,9 +13,13 @@
 
 namespace yzaudiolib::vstgui::lfowaveform
 {
-	CallWaveformViewDraw::CallWaveformViewDraw(int width, int height, const IDrawWaveform& draw,
-		ISetWaveformStatus& sStatus, const IGetWaveformStatus& gStatus,
-		IGetWaveformColorLineWidth& colorAndWidth, IFetchWaveformData& data, IFetchSample& sample)
+	CallWaveformViewDraw::CallWaveformViewDraw(float width, float height
+		, const IDrawWaveform& draw
+		, IGetWaveformColorLineWidth& colorAndWidth
+		, IFetchSample& sample
+		, ISetWaveformStatus& sStatus
+		, const IGetWaveformStatus& gStatus
+		, IFetchWaveformData& data)
 		: width_(width)
 		, height_(height)
 		, waveformDraw_(draw)
@@ -46,14 +50,14 @@ namespace yzaudiolib::vstgui::lfowaveform
 		return 1;
 	}
 
-	VSTGUI::CView* CallWaveformViewDraw::verifyView(VSTGUI::CView* view, const VSTGUI::UIAttributes& attributes,
-		const VSTGUI::IUIDescription* description, VSTGUI::VST3Editor* editor)
+	int CallWaveformViewDraw::createView(VSTGUI::WaveformContainer* view)
 	{
-		VSTGUI::WaveformContainer* waveformContainer = dynamic_cast<VSTGUI::WaveformContainer*>(view);
-		if (waveformContainer != nullptr)
+		waveformContainer_ = view;
+		if (waveformContainer_ != nullptr)
 		{
-			waveformView_ = waveformContainer->createView(width_, height_, waveformDraw_, sWaveformStatus_, colorAndWidth_);
+			waveformContainer_->createView(width_, height_, waveformDraw_, sWaveformStatus_, colorAndWidth_);
+			return 0;
 		}
-		return view;
+		return 1
 	}
 }

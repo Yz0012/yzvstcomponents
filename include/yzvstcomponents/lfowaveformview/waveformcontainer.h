@@ -26,7 +26,7 @@ namespace VSTGUI
 
 		explicit WaveformContainer(const CRect& size);
 
-		WaveformView* createView(int width, int height, const IDrawWaveform& draw, ISetWaveformStatus& status, const IGetWaveformColorLineWidth& colorAndWidth);
+		WaveformView* createView(float width, float height, const IDrawWaveform& draw, ISetWaveformStatus& status, const IGetWaveformColorLineWidth& colorAndWidth);
 	};
 
 } // namespace VSTGUI

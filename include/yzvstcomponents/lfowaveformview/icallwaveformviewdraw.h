@@ -4,12 +4,10 @@
 
 #pragma once
 
-// vst3editor
-#include "vstgui/plugin-bindings/vst3editor.h"
-
 namespace VSTGUI
 {
 	class WaveformView;
+	class WaveformContainer;
 }
 
 namespace yzaudiolib::vstgui::lfowaveform
@@ -27,20 +25,23 @@ namespace yzaudiolib::vstgui::lfowaveform
 		virtual int drawWaveformView() const noexcept = 0;
 	};
 
-	class CallWaveformViewDraw : public ICallWaveformViewDraw, public VSTGUI::VST3EditorDelegate
+	class CallWaveformViewDraw : public ICallWaveformViewDraw
 	{
 	public:
-		CallWaveformViewDraw(int width, int height, const IDrawWaveform& draw,
-			ISetWaveformStatus& sStatus, const IGetWaveformStatus& gStatus,
-			IGetWaveformColorLineWidth& colorAndWidth, IFetchWaveformData& data, IFetchSample& sample);
+		CallWaveformViewDraw(float width, float height
+			, const IDrawWaveform& draw
+			, IGetWaveformColorLineWidth& colorAndWidth
+			, IFetchSample& sample
+			, ISetWaveformStatus& sStatus
+			, const IGetWaveformStatus& gStatus
+			, IFetchWaveformData& data);
 
 		int drawWaveformView() const noexcept override;
 
-		VSTGUI::CView* verifyView(VSTGUI::CView* view, const VSTGUI::UIAttributes& attributes,
-			const VSTGUI::IUIDescription* description, VSTGUI::VST3Editor* editor) override;
+		int createView(VSTGUI::WaveformContainer* view);
 	private:
-		int width_;
-		int height_;
+		float width_;
+		float height_;
 		const IDrawWaveform& waveformDraw_;
 		ISetWaveformStatus& sWaveformStatus_;
 		const IGetWaveformStatus& gWaveformStatus_;
@@ -48,5 +49,6 @@ namespace yzaudiolib::vstgui::lfowaveform
 		IFetchWaveformData& waveformData_;
 		IFetchSample& fSamples_;
 		VSTGUI::WaveformView* waveformView_ = nullptr;
+		VSTGUI::WaveformContainer* waveformContainer_ = nullptr;
 	};
 }
