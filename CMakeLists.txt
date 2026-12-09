@@ -10,7 +10,6 @@ add_library(yzvstcomponents STATIC
 	src/yzvstcomponents/lfowaveformview/waveformdatablock/getwaveformdata.cpp
 	src/yzvstcomponents/lfowaveformview/waveformdatablock/getwaveformdatawithrms.cpp
 	src/yzvstcomponents/lfowaveformview/callwaveformdraw.cpp
-	src/yzvstcomponents/lfowaveformview/datafloatrms.cpp
 )
 add_library(yzvstcomponents::yzvstcomponents ALIAS yzvstcomponents)
 

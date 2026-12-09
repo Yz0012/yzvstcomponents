@@ -10,9 +10,6 @@ namespace yzaudiolib::vstgui::lfowaveform
 {
 	struct WaveformDataBlock
 	{
-		double sampleRate;
-		uint16_t sampleSize;
-		uint16_t numChannels;
 		uint32_t numSamples;
 		double tempo;
 		double projectTime;

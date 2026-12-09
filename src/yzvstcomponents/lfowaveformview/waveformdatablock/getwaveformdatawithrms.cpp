@@ -8,6 +8,8 @@
 #include "yzvstcomponents/lfowaveformview/waveformdatablock/waveformdatablockwithrms.h"
 #include "yzvstcomponents/lfowaveformview/waveformdatablock/ihavewaveformdatablock.h"
 
+#include "vstgui4/vstgui/vstgui.h"
+
 namespace yzaudiolib::vstgui::lfowaveform
 {
 	GetWaveformDataWithRms::GetWaveformDataWithRms(const IHaveWaveformDataBlock& data)

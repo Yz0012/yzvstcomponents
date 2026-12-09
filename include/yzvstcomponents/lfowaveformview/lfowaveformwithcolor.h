@@ -9,8 +9,6 @@
 
 namespace yzaudiolib::vstgui::lfowaveform
 {
-	class IGetDataFloatRms;
-
 	class LfoWaveformWithColor : public LfoWaveform
 	{
 	public:
@@ -19,12 +17,12 @@ namespace yzaudiolib::vstgui::lfowaveform
 			, float width
 			, float height
 			, int numSamples
-			, const IGetWaveformData& data
-			, const IGetDataFloatRms& rms);
+			, const IGetWaveformDataWithRms& data);
+		int fetchSample() override;
 		int fetchColor() override;
 		VSTGUI::CColor getColor() const noexcept override;
 	private:
-		const IGetDataFloatRms& iGetDataFloatRms;
+		const IGetWaveformDataWithRms& iGetWaveformDataWithRms;
 		VSTGUI::CColor color2_ = VSTGUI::CColor{ static_cast<uint8_t>(114), static_cast<uint8_t>(514), static_cast<uint8_t>(191), static_cast<uint8_t>(255) };
 	};
 }
