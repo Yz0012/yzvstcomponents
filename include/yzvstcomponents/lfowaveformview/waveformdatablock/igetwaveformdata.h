@@ -16,7 +16,7 @@ namespace yzaudiolib::vstgui::lfowaveform
 		IFetchWaveformData(const IHaveWaveformDataBlock& data)
 			:youHaveDataBlock(data){}
 
-		virtual int fetchWaveformDataBlock() = 0;
+		[[nodiscard]] virtual int fetchWaveformDataBlock() = 0;
 	protected:
 		const IHaveWaveformDataBlock& youHaveDataBlock;
 		WaveformDataBlock* dataBlock = nullptr;
@@ -41,5 +41,13 @@ namespace yzaudiolib::vstgui::lfowaveform
 		double periodTime_ = 0.0;
 		double phase_ = 0.0;
 		const float* samples_ = nullptr;
+	};
+
+	class IGetWaveformDataWithRms : public IGetWaveformData
+	{
+	public:
+		virtual float getRms() const noexcept = 0;
+	protected:
+		float rms_ = 0.0;
 	};
 }
