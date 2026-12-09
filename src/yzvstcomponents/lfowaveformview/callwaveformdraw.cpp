@@ -39,11 +39,8 @@ namespace yzaudiolib::vstgui::lfowaveform
 			if (waveformView_)
 			{
 				waveformData_.fetchWaveformDataBlock();
-
 				fSamples_.fetchSample();
-
 				waveformView_->drawWaveform();
-
 				return 0;
 			}
 		}
@@ -55,9 +52,9 @@ namespace yzaudiolib::vstgui::lfowaveform
 		waveformContainer_ = view;
 		if (waveformContainer_ != nullptr)
 		{
-			waveformContainer_->createView(width_, height_, waveformDraw_, sWaveformStatus_, colorAndWidth_);
+			waveformView_ = waveformContainer_->createView(width_, height_, waveformDraw_, sWaveformStatus_, colorAndWidth_);
 			return 0;
 		}
-		return 1
+		return 1;
 	}
 }

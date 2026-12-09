@@ -32,14 +32,14 @@ namespace yzaudiolib::vstgui::lfowaveform
 	class IFetchSample
 	{
 	public:
-		virtual int fetchSample() = 0;
+		[[nodiscard]] virtual int fetchSample() = 0;
 	};
 
 	class IFetchColorLineWidth
 	{
 	public:
-		virtual int fetchColor() = 0;
-		virtual int fetchLineWidth() = 0;
+		[[nodiscard]] virtual int fetchColor() = 0;
+		[[nodiscard]] virtual int fetchLineWidth() = 0;
 	};
 
 	class IGetWaveformColorLineWidth
