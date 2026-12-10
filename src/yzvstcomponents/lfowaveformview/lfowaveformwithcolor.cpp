@@ -24,12 +24,8 @@ namespace yzaudiolib::vstgui::lfowaveform
 
 	int LfoWaveformWithColor::fetchSample()
 	{
-		if (fetchColor() == 0)
-		{
-			LfoWaveform::fetchSample();
-			return 0;
-		}
-		return 1;
+		if (fetchColor() != 0) return 1;
+		return LfoWaveform::fetchSample();
 	}
 
 	int LfoWaveformWithColor::fetchColor()

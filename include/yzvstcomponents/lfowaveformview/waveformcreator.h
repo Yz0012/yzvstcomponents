@@ -10,7 +10,7 @@
 #include "vstgui4/vstgui/uidescription/uiattributes.h"
 #include "vstgui4/vstgui/uidescription/uiviewcreator.h"
 
-#include "WaveformContainer.h"
+#include "waveformcontainer.h"
 
 namespace VSTGUI {
 

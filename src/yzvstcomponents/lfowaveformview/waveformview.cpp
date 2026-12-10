@@ -39,8 +39,8 @@ namespace VSTGUI
 			context->setFrameColor(iGetWaveformColorLineWidth.getColor());
 			context->setLineWidth(iGetWaveformColorLineWidth.getLineWidth());
 			context->drawGraphicsPath(strokePath, CDrawContext::kPathStroked);
+			strokePath->forget();
 		}
-		strokePath->forget();
 	}
 
 	int WaveformView::drawWaveform()

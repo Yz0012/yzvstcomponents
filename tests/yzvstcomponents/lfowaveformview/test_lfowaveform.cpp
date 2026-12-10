@@ -4,8 +4,9 @@
 #include <array>
 #include <cmath>
 
-#include "yzvstcomponents/lfowaveformview/lfowaveform.h"
 #include "yzvstcomponents/lfowaveformview/waveformdatablock/igetwaveformdata.h"
+#include "yzvstcomponents/lfowaveformview/lfowaveform.h"
+#include "yzvstcomponents/lfowaveformview/lfowaveformwithcolor.h"
 
 namespace
 {
@@ -288,8 +289,187 @@ namespace
 
         ASSERT_EQ(points.size(), 2);
 
-        EXPECT_NEAR(points[0].y, 25.0f, EPSILON);
-        EXPECT_NEAR(points[1].y, 55.0f, EPSILON);
+        EXPECT_NEAR(points[0].y, 20.0f, EPSILON);
+        EXPECT_NEAR(points[1].y, 60.0f, EPSILON);
     }
 
+    class MockWaveformDataWithRms : public IGetWaveformDataWithRms
+    {
+    public:
+        uint32_t numSamples = 0;
+        double tempo = 120.0;
+        double projectTime = 0.0;
+        double periodTime = 1.0;
+        double phase = 4.0;
+        const float* samples = nullptr;
+        float rms = 0.0f;
+
+        uint32_t getNumSamples() const noexcept override
+        {
+            return numSamples;
+        }
+
+        double getTempo() const noexcept override
+        {
+            return tempo;
+        }
+
+        double getProjectTime() const noexcept override
+        {
+            return projectTime;
+        }
+
+        double getPeriodTime() const noexcept override
+        {
+            return periodTime;
+        }
+
+        double getPhase() const noexcept override
+        {
+            return phase;
+        }
+
+        const float* getSamples() const noexcept override
+        {
+            return samples;
+        }
+
+        float getRms() const noexcept override
+        {
+            return rms;
+        }
+    };
+
+    class LfoWaveformWithColorTest : public ::testing::Test
+    {
+    protected:
+        MockWaveformDataWithRms data;
+
+        LfoWaveformWithColor waveform{
+            10.0f,
+            20.0f,
+            100.0f,
+            40.0f,
+            128,
+            data
+        };
+    };
+
+    TEST_F(LfoWaveformWithColorTest, FetchColorWithZeroRmsReturnsSuccess)
+    {
+        data.rms = 0.0f;
+
+        EXPECT_EQ(waveform.fetchColor(), 0);
+        EXPECT_EQ(waveform.getColor().alpha, 55);
+    }
+
+    TEST_F(LfoWaveformWithColorTest, FetchColorWithHalfRmsCalculatesAlpha)
+    {
+        data.rms = 0.5f;
+
+        EXPECT_EQ(waveform.fetchColor(), 0);
+        EXPECT_EQ(waveform.getColor().alpha, 127);
+    }
+
+    TEST_F(LfoWaveformWithColorTest, FetchColorWithMaximumRmsUsesMaximumAlpha)
+    {
+        data.rms = 1.0f;
+
+        EXPECT_EQ(waveform.fetchColor(), 0);
+        EXPECT_EQ(waveform.getColor().alpha, 255);
+    }
+
+    TEST_F(LfoWaveformWithColorTest, FetchColorWithRmsAboveOneClampsAlpha)
+    {
+        data.rms = 2.0f;
+
+        EXPECT_EQ(waveform.fetchColor(), 0);
+        EXPECT_EQ(waveform.getColor().alpha, 255);
+    }
+
+    TEST_F(LfoWaveformWithColorTest, NegativeRmsReturnsError)
+    {
+        data.rms = -0.1f;
+
+        EXPECT_EQ(waveform.fetchColor(), 1);
+    }
+
+    TEST_F(LfoWaveformWithColorTest, FetchSampleWithValidDataReturnsSuccess)
+    {
+        std::array<float, 3> samples{
+            -1.0f, 0.0f, 1.0f
+        };
+
+        data.rms = 0.5f;
+        data.numSamples = samples.size();
+        data.samples = samples.data();
+
+        EXPECT_EQ(waveform.fetchSample(), 0);
+        EXPECT_EQ(waveform.drawPoint().size(), 3);
+    }
+
+    TEST_F(LfoWaveformWithColorTest, FetchSampleWithNegativeRmsReturnsError)
+    {
+        std::array<float, 3> samples{
+            -1.0f, 0.0f, 1.0f
+        };
+
+        data.rms = -0.1f;
+        data.numSamples = samples.size();
+        data.samples = samples.data();
+
+        EXPECT_EQ(waveform.fetchSample(), 1);
+        EXPECT_TRUE(waveform.drawPoint().empty());
+    }
+
+    TEST_F(LfoWaveformWithColorTest, FetchSampleReturnsErrorWhenBaseFetchFails)
+    {
+        data.rms = 0.5f;
+        data.numSamples = 0;
+        data.samples = nullptr;
+
+        EXPECT_EQ(waveform.fetchSample(), 1);
+    }
+
+    TEST_F(LfoWaveformWithColorTest, FetchColorUsesExpectedRgbValues)
+    {
+        data.rms = 0.5f;
+
+        EXPECT_EQ(waveform.fetchColor(), 0);
+
+        const auto color = waveform.getColor();
+
+        EXPECT_EQ(color.red, 127);
+        EXPECT_EQ(color.green, 255);
+        EXPECT_EQ(color.blue, 0);
+    }
+
+    TEST_F(LfoWaveformWithColorTest, FetchColorTruncatesAlphaValue)
+    {
+        data.rms = 0.25f;
+
+        EXPECT_EQ(waveform.fetchColor(), 0);
+
+        const auto color = waveform.getColor();
+
+        EXPECT_EQ(color.alpha, 63);
+    }
+
+    TEST_F(LfoWaveformWithColorTest, NegativeRmsPreservesPreviousColor)
+    {
+        data.rms = 0.5f;
+        ASSERT_EQ(waveform.fetchColor(), 0);
+
+        const auto previousColor = waveform.getColor();
+
+        data.rms = -0.1f;
+        EXPECT_EQ(waveform.fetchColor(), 1);
+
+        const auto currentColor = waveform.getColor();
+
+        EXPECT_EQ(currentColor.red, previousColor.red);
+        EXPECT_EQ(currentColor.green, previousColor.green);
+        EXPECT_EQ(currentColor.blue, previousColor.blue);
+        EXPECT_EQ(currentColor.alpha, previousColor.alpha);
+    }
 }

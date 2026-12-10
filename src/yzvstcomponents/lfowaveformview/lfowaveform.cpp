@@ -71,10 +71,10 @@ namespace yzaudiolib::vstgui::lfowaveform
 		projectTime_ = iGetWaveformData_.getProjectTime();
 		const float* samples = iGetWaveformData_.getSamples();
 
+		drawPoint_.clear();
 		if (numSamples_ <= 0) return 1;
 		if (phase_ <= 0) return 1;
 		if (samples == nullptr) return 1;
-		drawPoint_.clear();
 		size_t sampleNum = numSamples_;
 
 		double hostOriginX = std::fmod(projectTime_, phase_) * (width_ / phase_) + originX_;
