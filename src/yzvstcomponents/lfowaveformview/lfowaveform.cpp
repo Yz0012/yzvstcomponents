@@ -72,6 +72,8 @@ namespace yzaudiolib::vstgui::lfowaveform
 		const float* samples = iGetWaveformData_.getSamples();
 
 		if (numSamples_ <= 0) return 1;
+		if (phase_ <= 0) return 1;
+		if (samples == nullptr) return 1;
 		drawPoint_.clear();
 		size_t sampleNum = numSamples_;
 
