@@ -5,7 +5,6 @@
 #pragma once
 
 #include "yzvstcomponents/lfowaveformview/lfowaveformwithcolor.h"
-#include "yzvstcomponents/lfowaveformview/igetdata.h"
 
 #include <algorithm>
 
