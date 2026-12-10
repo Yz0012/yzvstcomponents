@@ -1,0 +1,198 @@
+
+#include <gtest/gtest.h>
+
+#include <array>
+#include <cmath>
+
+#include "yzvstcomponents/lfowaveformview/lfowaveform.h"
+#include "yzvstcomponents/lfowaveformview/waveformdatablock/igetwaveformdata.h"
+
+namespace
+{
+    using namespace yzaudiolib::vstgui::lfowaveform;
+
+    class MockWaveformData : public IGetWaveformData
+    {
+    public:
+        uint32_t numSamples = 0;
+        double tempo = 120.0;
+        double projectTime = 0.0;
+        double periodTime = 1.0;
+        double phase = 4.0;
+        const float* samples = nullptr;
+
+        uint32_t getNumSamples() const noexcept override
+        {
+            return numSamples;
+        }
+
+        double getTempo() const noexcept override
+        {
+            return tempo;
+        }
+
+        double getProjectTime() const noexcept override
+        {
+            return projectTime;
+        }
+
+        double getPeriodTime() const noexcept override
+        {
+            return periodTime;
+        }
+
+        double getPhase() const noexcept override
+        {
+            return phase;
+        }
+
+        const float* getSamples() const noexcept override
+        {
+            return samples;
+        }
+    };
+
+    constexpr float EPSILON = 0.001f;
+
+    class LfoWaveformTest : public ::testing::Test
+    {
+    protected:
+        MockWaveformData data;
+
+        LfoWaveform waveform{
+            10.0f,
+            20.0f,
+            100.0f,
+            40.0f,
+            128,
+            data
+        };
+    };
+
+    TEST_F(LfoWaveformTest, InitialGeometryIsCorrect)
+    {
+        EXPECT_FLOAT_EQ(waveform.originPointX(), 10.0f);
+        EXPECT_FLOAT_EQ(waveform.originPointY(), 20.0f);
+        EXPECT_FLOAT_EQ(waveform.drawHeight(), 40.0f);
+        EXPECT_FLOAT_EQ(waveform.drawWidth(), 0.0f);
+        EXPECT_TRUE(waveform.drawPoint().empty());
+    }
+
+    TEST_F(LfoWaveformTest, FetchSampleWithThreeSamples)
+    {
+        std::array<float, 3> samples{
+            -1.0f,
+             0.0f,
+             1.0f
+        };
+
+        data.numSamples = samples.size();
+        data.samples = samples.data();
+
+        EXPECT_EQ(waveform.fetchSample(), 0);
+
+        const auto& points = waveform.drawPoint();
+
+        ASSERT_EQ(points.size(), 3);
+
+        EXPECT_NEAR(points[0].x, 10.0f, EPSILON);
+        EXPECT_NEAR(points[1].x, 26.6667f, EPSILON);
+        EXPECT_NEAR(points[2].x, 43.3333f, EPSILON);
+
+        EXPECT_NEAR(points[0].y, 30.0f, EPSILON);
+        EXPECT_NEAR(points[1].y, 40.0f, EPSILON);
+        EXPECT_NEAR(points[2].y, 50.0f, EPSILON);
+    }
+
+    TEST_F(LfoWaveformTest, DrawWidthDependsOnTempo)
+    {
+        std::array<float, 2> samples{ 0.0f, 0.5f };
+
+        data.numSamples = samples.size();
+        data.samples = samples.data();
+
+        data.tempo = 120.0;
+        ASSERT_EQ(waveform.fetchSample(), 0);
+
+        EXPECT_NEAR(waveform.drawWidth(), 50.0f, EPSILON);
+
+        data.tempo = 60.0;
+        ASSERT_EQ(waveform.fetchSample(), 0);
+
+        EXPECT_NEAR(waveform.drawWidth(), 25.0f, EPSILON);
+    }
+
+    TEST_F(LfoWaveformTest, DrawWidthDependsOnPeriodTime)
+    {
+        std::array<float, 2> samples{ 0.0f, 0.5f };
+
+        data.numSamples = samples.size();
+        data.samples = samples.data();
+
+        data.periodTime = 1.0;
+        ASSERT_EQ(waveform.fetchSample(), 0);
+
+        EXPECT_NEAR(waveform.drawWidth(), 50.0f, EPSILON);
+
+        data.periodTime = 2.0;
+        ASSERT_EQ(waveform.fetchSample(), 0);
+
+        EXPECT_NEAR(waveform.drawWidth(), 100.0f, EPSILON);
+    }
+
+    TEST_F(LfoWaveformTest, ProjectTimeChangesOriginX)
+    {
+        std::array<float, 2> samples{ 0.0f, 0.5f };
+
+        data.numSamples = samples.size();
+        data.samples = samples.data();
+
+        data.projectTime = 0.0;
+        ASSERT_EQ(waveform.fetchSample(), 0);
+
+        EXPECT_NEAR(waveform.originPointX(), 10.0f, EPSILON);
+
+        data.projectTime = 1.0;
+        ASSERT_EQ(waveform.fetchSample(), 0);
+
+        EXPECT_NEAR(waveform.originPointX(), 35.0f, EPSILON);
+    }
+
+    TEST_F(LfoWaveformTest, SampleCountComesFromDataProvider)
+    {
+        std::array<float, 4> samples{
+            -1.0f, -0.5f, 0.5f, 1.0f
+        };
+
+        // Constructor receives 128, provider returns 4.
+        data.numSamples = samples.size();
+        data.samples = samples.data();
+
+        ASSERT_EQ(waveform.fetchSample(), 0);
+
+        EXPECT_EQ(waveform.drawPoint().size(), 4);
+    }
+
+    TEST_F(LfoWaveformTest, EmptySamplesReturnError)
+    {
+        data.numSamples = 0;
+        data.samples = nullptr;
+
+        EXPECT_EQ(waveform.fetchSample(), 1);
+    }
+
+    TEST_F(LfoWaveformTest, FetchColorReturnsSuccess)
+    {
+        EXPECT_EQ(waveform.fetchColor(), 0);
+    }
+
+    TEST_F(LfoWaveformTest, FetchLineWidthReturnsSuccess)
+    {
+        EXPECT_EQ(waveform.fetchLineWidth(), 0);
+    }
+
+    TEST_F(LfoWaveformTest, DefaultLineWidthIsOne)
+    {
+        EXPECT_DOUBLE_EQ(waveform.getLineWidth(), 1.0);
+    }
+}
