@@ -20,7 +20,9 @@ target_include_directories(yzvstcomponents PUBLIC
 
 target_link_libraries(yzvstcomponents
     PUBLIC
+	yzaudiolib
         vstgui_support
 )
 
-target_compile_features(yzaudiolib PUBLIC cxx_std_17)
+target_compile_features(yzvstcomponents
+ PUBLIC cxx_std_17)
