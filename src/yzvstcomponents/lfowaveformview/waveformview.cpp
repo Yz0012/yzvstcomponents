@@ -45,7 +45,7 @@ namespace VSTGUI
 
 	int WaveformView::drawWaveform()
 	{
-		invalidRect(CRect{ iDrawWaveform.originPointX() ,0 ,iDrawWaveform.originPointX() + iDrawWaveform.drawWidth() ,iDrawWaveform.originPointY() + iDrawWaveform.drawHeight() });
+		invalidRect(CRect{ iDrawWaveform.originPointX() ,iDrawWaveform.originPointY() ,iDrawWaveform.originPointX() + iDrawWaveform.drawWidth() ,iDrawWaveform.originPointY() + iDrawWaveform.drawHeight()});
 		return 0;
 	}
 }

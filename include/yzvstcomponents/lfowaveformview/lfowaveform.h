@@ -18,7 +18,7 @@ namespace yzaudiolib::vstgui::lfowaveform
 	class LfoWaveform : public IDrawWaveform, public IFetchSample, public IFetchColorLineWidth, public IGetWaveformColorLineWidth
 	{
 	public:
-		LfoWaveform(float originX, float originY, float width, float height, int numSamples,const IGetWaveformData& data);
+		LfoWaveform(float originX, float originY, float width, float height, int numSamples, const IGetWaveformData& data);
 
 		float originPointX() const noexcept override;
 		float originPointY() const noexcept override;
@@ -52,8 +52,10 @@ namespace yzaudiolib::vstgui::lfowaveform
 		double periodTime_ = 0.0;
 		double phase_ = 0.0;
 		size_t readIndex_ = 0;
+		Point lastOnePoint = Point{ 0.0,0.0 };
 		std::vector<Point> drawPoint_;
 		std::vector<Point> overflowPoint_;
+		float overflowPointWidth = 0.0;
 
 		const IGetWaveformData& iGetWaveformData_;
 

@@ -11,7 +11,7 @@
 
 namespace yzaudiolib::vstgui::lfowaveform
 {
-	LfoWaveform::LfoWaveform(float originX, float originY, float width, float height, int numSamples,const IGetWaveformData& data)
+	LfoWaveform::LfoWaveform(float originX, float originY, float width, float height, int numSamples, const IGetWaveformData& data)
 		:originX_(originX)
 		, originY_(originY)
 		, width_(width)
@@ -19,9 +19,8 @@ namespace yzaudiolib::vstgui::lfowaveform
 		, numSamples_(numSamples)
 		, iGetWaveformData_(data)
 	{
-		drawOriginY_ = originY_;
 		drawOriginX_ = originX_;
-		drawHeight_ = height_;
+		drawHeight_ = height_ + originY_;
 	}
 
 	float LfoWaveform::originPointX() const noexcept
@@ -57,61 +56,82 @@ namespace yzaudiolib::vstgui::lfowaveform
 		periodTime_ = iGetWaveformData_.getPeriodTime();
 		phase_ = iGetWaveformData_.getPhase();
 
-		//double hostOriginX = std::fmod(projectTime_, phase_) * (width_ / phase_) + originX_;
-		//if (projectTime_ != dataBlock.projectTime)
-		//{
-		//	drawOriginX_ = hostOriginX;
-		//}
-		//else
-		//{
-		//	drawOriginX_ += drawWidth_;
-		//	if (drawOriginX_ >= originX_ + width_) drawOriginX_ = originX_;
-		//}
-
-		projectTime_ = iGetWaveformData_.getProjectTime();
-		const float* samples = iGetWaveformData_.getSamples();
-
-		drawPoint_.clear();
-		if (numSamples_ <= 0) return 1;
-		if (phase_ <= 0) return 1;
-		if (samples == nullptr) return 1;
-		size_t sampleNum = numSamples_;
-
-		double hostOriginX = std::fmod(projectTime_, phase_) * (width_ / phase_) + originX_;
-		drawOriginX_ = hostOriginX;
-
-		// calculate the width that needs to be draw
-		drawWidth_ = periodTime_ / (60.0 * phase_) * width_ * tempo_;
-
-		std::vector<Point>& write = drawPoint_;
-
-		float scaleX = drawWidth_ / sampleNum;
-
-		for (size_t i = 0; i < sampleNum; ++i)
+		if (projectTime_ != iGetWaveformData_.getProjectTime())
 		{
-			float drawX = drawOriginX_ + i * scaleX;
-			if (drawX < width_ + originX_)
+			projectTime_ = iGetWaveformData_.getProjectTime();
+			double hostOriginX = std::fmod(projectTime_, phase_) * (width_ / phase_) + originX_;
+			drawOriginX_ = hostOriginX;
+
+			const float* samples = iGetWaveformData_.getSamples();
+
+			drawPoint_.clear();
+			if (numSamples_ <= 0) return 1;
+			if (phase_ <= 0) return 1;
+			if (samples == nullptr) return 1;
+			size_t sampleNum = numSamples_;
+
+			// calculate the width that needs to be draw
+			drawWidth_ = periodTime_ / (60.0 * phase_) * width_ * tempo_;
+
+			float oneSampleWidth = drawWidth_ / sampleNum;
+			drawWidth_ += oneSampleWidth;
+
+			std::vector<Point>& write = drawPoint_;
+
+			float scaleX = drawWidth_ / sampleNum;
+
+			if (std::abs(lastOnePoint.x - drawOriginX_) <= scaleX * 1.5f)
 			{
-				write.push_back(Point{ drawX, ((samples[i] + 1.0f) * 0.5f) * height_ * 0.5f + 0.25f * height_ + drawOriginY_ });
+				drawPoint_.push_back(lastOnePoint);
 			}
-			else
+
+			for (size_t i = 0; i < sampleNum; ++i)
 			{
-				overflowPoint_.push_back(Point{ drawX - width_, ((samples[i] + 1.0f) * 0.5f) * height_ * 0.5f + 0.25f * height_ + drawOriginY_ });
+				float drawX = drawOriginX_ + i * scaleX;
+				if (drawX < width_ + originX_)
+				{
+					Point p = Point{ drawX, ((samples[i] + 1.0f) * 0.5f) * height_ * 0.5f + 0.25f * height_ + originY_ };
+					write.push_back(p);
+					if (i == sampleNum - 1)
+					{
+						lastOnePoint = p;
+					}
+				}
+				else
+				{
+					Point p = Point{ drawX - width_, ((samples[i] + 1.0f) * 0.5f) * height_ * 0.5f + 0.25f * height_ + originY_ };
+					overflowPoint_.push_back(p);
+					if (i == sampleNum - 1)
+					{
+						lastOnePoint = p;
+					}
+				}
+			}
+
+			if (drawOriginX_ < originX_ + drawWidth_)
+			{
+				if (!overflowPoint_.empty())
+				{
+					float overflowPointWidth = overflowPoint_.back().x - overflowPoint_.front().x;
+					write.insert(write.begin(), overflowPoint_.begin(), overflowPoint_.end());
+					overflowPoint_.clear();
+
+					drawOriginX_ = originX_;
+					drawWidth_ += overflowPointWidth;
+				}
 			}
 		}
-
-		if (drawOriginX_ < originX_ + drawWidth_)
+		else
 		{
-			if (!overflowPoint_.empty())
+			drawOriginX_ += drawWidth_;
+			if (drawOriginX_ >= originX_ + width_)
 			{
-				float overflowPointWidth = overflowPoint_.back().x - overflowPoint_.front().x;
-				write.insert(write.begin(), overflowPoint_.begin(), overflowPoint_.end());
+				drawPoint_.clear();
 				overflowPoint_.clear();
-
 				drawOriginX_ = originX_;
-				drawWidth_ += overflowPointWidth;
 			}
 		}
+
 		return 0;
 	}
 
