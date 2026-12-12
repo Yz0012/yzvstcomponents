@@ -78,8 +78,8 @@ namespace
     TEST_F(LfoWaveformTest, InitialGeometryIsCorrect)
     {
         EXPECT_FLOAT_EQ(waveform.originPointX(), 10.0f);
-        EXPECT_FLOAT_EQ(waveform.originPointY(), 20.0f);
-        EXPECT_FLOAT_EQ(waveform.drawHeight(), 40.0f);
+        EXPECT_FLOAT_EQ(waveform.originPointY(), 0.0f);
+        EXPECT_FLOAT_EQ(waveform.drawHeight(), 60.0f);
         EXPECT_FLOAT_EQ(waveform.drawWidth(), 0.0f);
         EXPECT_TRUE(waveform.drawPoint().empty());
     }
@@ -100,11 +100,17 @@ namespace
 
         const auto& points = waveform.drawPoint();
 
+        ASSERT_EQ(points.size(), 0);
+
+        data.projectTime = 1.0f;
+
+        EXPECT_EQ(waveform.fetchSample(), 0);
+
         ASSERT_EQ(points.size(), 3);
 
-        EXPECT_NEAR(points[0].x, 10.0f, EPSILON);
-        EXPECT_NEAR(points[1].x, 26.6667f, EPSILON);
-        EXPECT_NEAR(points[2].x, 43.3333f, EPSILON);
+        EXPECT_NEAR(points[0].x, 35.0f, EPSILON);
+        EXPECT_NEAR(points[1].x, 57.2222f, EPSILON);
+        EXPECT_NEAR(points[2].x, 79.4444f, EPSILON);
 
         EXPECT_NEAR(points[0].y, 30.0f, EPSILON);
         EXPECT_NEAR(points[1].y, 40.0f, EPSILON);
@@ -118,16 +124,19 @@ namespace
 
         data.numSamples = samples.size();
         data.samples = samples.data();
+        data.projectTime = 1.0f;
 
         data.tempo = 120.0;
         ASSERT_EQ(waveform.fetchSample(), 0);
 
-        EXPECT_NEAR(waveform.drawWidth(), 50.0f, EPSILON);
+        EXPECT_NEAR(waveform.drawWidth(), 75.0f, EPSILON);
+
+        data.projectTime = 2.0f;
 
         data.tempo = 60.0;
         ASSERT_EQ(waveform.fetchSample(), 0);
 
-        EXPECT_NEAR(waveform.drawWidth(), 25.0f, EPSILON);
+        EXPECT_NEAR(waveform.drawWidth(), 37.5f, EPSILON);
     }
 
 
@@ -137,16 +146,17 @@ namespace
 
         data.numSamples = samples.size();
         data.samples = samples.data();
+        data.projectTime = 1.0f;
 
         data.periodTime = 1.0;
         ASSERT_EQ(waveform.fetchSample(), 0);
 
-        EXPECT_NEAR(waveform.drawWidth(), 50.0f, EPSILON);
+        EXPECT_NEAR(waveform.drawWidth(), 75.0f, EPSILON);
 
         data.periodTime = 2.0;
         ASSERT_EQ(waveform.fetchSample(), 0);
 
-        EXPECT_NEAR(waveform.drawWidth(), 100.0f, EPSILON);
+        EXPECT_NEAR(waveform.drawWidth(), 75.0f, EPSILON);
     }
 
 
@@ -177,6 +187,7 @@ namespace
 
         data.numSamples = samples.size();
         data.samples = samples.data();
+        data.projectTime = 1.0f;
 
         ASSERT_EQ(waveform.fetchSample(), 0);
 
@@ -187,6 +198,7 @@ namespace
     TEST_F(LfoWaveformTest, EmptySamplesReturnError)
     {
         data.numSamples = 0;
+        data.projectTime = 1.0f;
         data.samples = nullptr;
 
         EXPECT_EQ(waveform.fetchSample(), 1);
@@ -251,12 +263,14 @@ namespace
 
         data.numSamples = samples.size();
         data.samples = samples.data();
+        data.projectTime = 1.0f;
 
         ASSERT_EQ(waveform.fetchSample(), 0);
         ASSERT_EQ(waveform.drawPoint().size(), 3);
 
 
         data.numSamples = 0;
+        data.projectTime = 2.0f;
         data.samples = nullptr;
 
         EXPECT_EQ(waveform.fetchSample(), 1);
@@ -270,6 +284,7 @@ namespace
 
         data.numSamples = samples.size();
         data.samples = samples.data();
+        data.projectTime = 1.0f;
         data.phase = 0.0;
 
         EXPECT_EQ(waveform.fetchSample(), 1);
@@ -282,15 +297,16 @@ namespace
 
         data.numSamples = samples.size();
         data.samples = samples.data();
+        data.projectTime = 1.0f;
 
         ASSERT_EQ(waveform.fetchSample(), 0);
 
         const auto& points = waveform.drawPoint();
 
-        ASSERT_EQ(points.size(), 2);
+        ASSERT_EQ(points.size(), 3);
 
-        EXPECT_NEAR(points[0].y, 20.0f, EPSILON);
-        EXPECT_NEAR(points[1].y, 60.0f, EPSILON);
+        EXPECT_NEAR(points[0].y, 0.0f, EPSILON);
+        EXPECT_NEAR(points[1].y, 20.0f, EPSILON);
     }
 
     class MockWaveformDataWithRms : public IGetWaveformDataWithRms
@@ -403,6 +419,7 @@ namespace
         data.rms = 0.5f;
         data.numSamples = samples.size();
         data.samples = samples.data();
+        data.projectTime = 1.0f;
 
         EXPECT_EQ(waveform.fetchSample(), 0);
         EXPECT_EQ(waveform.drawPoint().size(), 3);
@@ -427,6 +444,7 @@ namespace
         data.rms = 0.5f;
         data.numSamples = 0;
         data.samples = nullptr;
+        data.projectTime = 1.0f;
 
         EXPECT_EQ(waveform.fetchSample(), 1);
     }
