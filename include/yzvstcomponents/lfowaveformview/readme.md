@@ -152,3 +152,18 @@ protected:
 ```
 
 然后就完成了！无需再改任何东西
+
+## datablock需要填的数据
+
+```cpp
+struct WaveformDataBlock
+{
+	uint32_t numSamples; // 采样数
+	double tempo; // bpm
+	double projectTime; // 宿主提供的时间
+	double periodTime; // 发送这段采样的时间
+	double phase; // 1表示4小节
+	float rms; // 计算好的rms
+	float samples[0]; // 采样
+};
+```

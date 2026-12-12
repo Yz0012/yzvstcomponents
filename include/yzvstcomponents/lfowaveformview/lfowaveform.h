@@ -55,7 +55,6 @@ namespace yzaudiolib::vstgui::lfowaveform
 		Point lastOnePoint = Point{ 0.0,0.0 };
 		std::vector<Point> drawPoint_;
 		std::vector<Point> overflowPoint_;
-		float overflowPointWidth = 0.0;
 
 		const IGetWaveformData& iGetWaveformData_;
 
