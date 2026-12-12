@@ -161,7 +161,7 @@ struct WaveformDataBlock
 	uint32_t numSamples; // 采样数
 	double tempo; // bpm
 	double projectTime; // 宿主提供的时间
-	double periodTime; // 发送这段采样的时间
+	double periodTime; // 这段采样有多长时间
 	double phase; // 1表示4小节
 	float rms; // 计算好的rms
 	float samples[0]; // 采样
